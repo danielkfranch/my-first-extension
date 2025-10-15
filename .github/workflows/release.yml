@@ -22,6 +22,6 @@ jobs:
         with:
           files: release.zip
           tag_name: ${{ github.event.inputs.version }}
-          release_name: 'Release ${{ github.event.inputs.version }}'
+          name: 'Release ${{ github.event.inputs.version }}'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
