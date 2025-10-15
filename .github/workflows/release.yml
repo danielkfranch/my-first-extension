@@ -17,7 +17,7 @@ jobs:
       - name: Zip extension files
         run: zip release.zip gemini-extension.json GEMINI.md
 
-      - name of: Create Release
+      - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
           files: release.zip
