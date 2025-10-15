@@ -1,0 +1,27 @@
+name: Release Extension
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version (e.g., 1.0.0)'
+        required: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Zip extension files
+        run: zip release.zip gemini-extension.json GEMINI.md
+
+      - name of: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: release.zip
+          tag_name: ${{ github.event.inputs.version }}
+          release_name: 'Release ${{ github.event.inputs.version }}'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
